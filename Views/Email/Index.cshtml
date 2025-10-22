@@ -1,0 +1,30 @@
+@model IEnumerable<SanVicente.Models.EmailRegistration>
+@{
+    ViewData["Title"] = "Email History";
+}
+
+<h2>Email send history</h2>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Appointment</th>
+        <th>Patient</th>
+        <th>SentDate (UTC)</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach(var log in Model)
+    {
+        <tr>
+            <td>@log.Id</td>
+            <td>@log.AppointmentId</td>
+            <td>@log.Appointment?.Patient?.Name</td>
+            <td>@log.SentDate.ToString("yyyy-MM-dd HH:mm:ss")</td>
+            <td>@log.EmailStatus?.Status</td>
+        </tr>
+    }
+    </tbody>
+</table>

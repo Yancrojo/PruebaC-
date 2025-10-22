@@ -1,0 +1,8 @@
+/home/coders/SanVicente/obj/Debug/net8.0/SanVicente.csproj.AssemblyReference.cache
+/home/coders/SanVicente/obj/Debug/net8.0/SanVicente.GeneratedMSBuildEditorConfig.editorconfig
+/home/coders/SanVicente/obj/Debug/net8.0/SanVicente.AssemblyInfoInputs.cache
+/home/coders/SanVicente/obj/Debug/net8.0/SanVicente.AssemblyInfo.cs
+/home/coders/SanVicente/obj/Debug/net8.0/SanVicente.csproj.CoreCompileInputs.cache
+/home/coders/SanVicente/obj/Debug/net8.0/SanVicente.MvcApplicationPartsAssemblyInfo.cache
+/home/coders/SanVicente/obj/Debug/net8.0/SanVicente.RazorAssemblyInfo.cache
+/home/coders/SanVicente/obj/Debug/net8.0/SanVicente.RazorAssemblyInfo.cs

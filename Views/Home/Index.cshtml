@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-body text-center">
+                <h4>Quick navigation</h4>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-3">
+                    <a class="btn btn-primary btn-lg" asp-controller="Patient" asp-action="Index">Patients</a>
+                    <a class="btn btn-secondary btn-lg" asp-controller="Appointment" asp-action="Index">Appointments</a>
+                    <a class="btn btn-success btn-lg" asp-controller="Doctor" asp-action="Index">Doctors</a>
+                    <a class="btn btn-info btn-lg" asp-controller="Email" asp-action="Index">Email Logs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

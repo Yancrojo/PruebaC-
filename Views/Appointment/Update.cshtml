@@ -1,0 +1,61 @@
+@model SanVicente.Models.Appointment
+@{
+    var today = DateOnly.FromDateTime(DateTime.Today);
+}
+<div class="col-md-3 sticky-top">
+    <div class="card">
+        <div class="card-body">
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            
+            <form asp-action="Update" method="post">
+                <input type="hidden" name="Id" value="@Model.Id"/>
+                <input type="hidden" name="StatusId" value="@Model.StatusId" />
+                <div class="mt-3">
+                    <label>Paciente</label>
+                    <select class="form-select" name="PatientId" required>
+                        <option value="">-- Seleccione --</option>
+                        @foreach (var p in (IEnumerable<SanVicente.Models.Patient>)ViewBag.Patients)
+                        {
+                            <option value="@p.Id" selected="@(p.Id == Model.PatientId ? "selected" : null)">@p.Name (@p.Document)</option>
+                        }
+                    </select>
+                </div>
+                <div class="mt-3">
+                    <label>Doctor</label>
+                    <select class="form-select" name="DoctorId" required>
+                        <option value="">-- Seleccione --</option>
+                        @foreach (var d in (IEnumerable<SanVicente.Models.Doctor>)ViewBag.Doctors)
+                        {
+                            <option value="@d.Id" selected="@(d.Id == Model.DoctorId ? "selected" : null)">@d.Name (@d.Especialty)</option>
+                        }
+                    </select>
+                </div>
+                <div class="mt-3">
+                    <label>Fecha de La cita</label>
+                    @{
+                        // datetime-local wants yyyy-MM-ddTHH:mm (no timezone)
+                        var dateValue = Model.Date != default ? Model.Date.ToString("yyyy-MM-ddTHH:mm") : "";
+                    }
+                    <input type="datetime-local" class="form-control" name="Date" required value="@dateValue" />
+                </div>
+                <hr>
+                <button type="submit" class="btn btn-primary w-100">Actualizar Cita</button>
+            </form>
+            <hr>
+            <a class="btn btn-primary" asp-action="Index" asp-controller="Appointment">Volver</a>
+        </div>
+    </div>
+</div>

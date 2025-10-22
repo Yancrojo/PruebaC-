@@ -1,0 +1,123 @@
+@model IEnumerable<SanVicente.Models.Appointment>
+@{
+    var today = DateOnly.FromDateTime(DateTime.Today);
+}
+
+<div class="row">
+    <div class="col-md-9">
+        <table class="table table-bordered">
+            <h2>Lista de Citas</h2> 
+            <thead>
+            @if (Model.Any())
+            {
+                <tr>
+                    <th>Fecha y hora</th>
+                    <th>Paciente</th>
+                    <th>Documento Paciente</th>
+                    <th>Doctor</th>
+                    <th>Especialidad</th>
+                    <th>Estado</th>
+                    <th>Cambiar Estado</th>
+                    <th>Editar</th>
+                    <th>Eliminar</th>
+                    <th>Id</th>
+                </tr>
+            }
+            </thead>
+            <tbody>
+            @if (TempData["DeleteError"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">
+                    @TempData["DeleteError"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }@if (TempData["DeleteSuccess"] != null)
+             {
+                 <div class="alert alert-success alert-dismissible fade show">
+                     @TempData["DeleteSuccess"]
+                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                 </div>
+             } @if (!Model.Any())
+               {
+                   <h1 class="alert-danger">No hay ninguna cita registrada</h1>
+               }
+               else
+               {
+                   foreach (var item in Model)
+                   {
+                       <tr>
+                           <td>@item.Date</td>
+                           <td>@item.Patient?.Name</td>
+                           <td>@item.Patient?.Document</td>
+                           <td>@item.Doctor?.Name</td>
+                           <td>@item.Doctor?.Especialty</td>
+                           <td>@item.Status?.Status</td>
+                           <td>
+                               <form asp-action="ChangeStatus" asp-controller="Appointment" asp-route-id="@item.Id" method="post">
+                                   <button type="submit" class="btn btn-dark">Cambiar</button>
+                               </form>
+                           </td>
+                           <td>
+                               <a class="btn btn-primary" asp-action="UpdateView" asp-controller="Appointment" asp-route-id="@item.Id">Editar</a>
+                           </td>
+                           <td>
+                               <form asp-action="DeleteView" asp-controller="Appointment" asp-route-id="@item.Id" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar este pasajero?');">
+                                   <button type="submit" class="btn btn-danger">Eliminar</button>
+                               </form>
+                           </td>
+                           <td>@item.Id</td>
+                       </tr>
+                   }
+               }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-3 sticky-top">
+        <div class="card">
+            <div class="card-body">
+                @if (TempData["ErrorAdd"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        @TempData["ErrorAdd"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["SuccessAdd"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show">
+                        @TempData["SuccessAdd"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                <form asp-action="CreateView" method="post">
+                    <div class="mt-3">
+                        <label>Paciente</label>
+                        <select class="form-select" name="PatientId" required>
+                            <option value="">-- Seleccione --</option>
+                            @foreach (var p in (IEnumerable<SanVicente.Models.Patient>)ViewBag.Patients)
+                            {
+                                <option value="@p.Id">@p.Name (@p.Document)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mt-3">
+                        <label>Doctor</label>
+                        <select class="form-select" name="DoctorId" required>
+                            <option value="">-- Seleccione --</option>
+                            @foreach (var d in (IEnumerable<SanVicente.Models.Doctor>)ViewBag.Doctors)
+                            {
+                                <option value="@d.Id">@d.Name (@d.Especialty)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mt-3">
+                        <label>Fecha de La cita</label>
+                        <input type="datetime-local" class="form-control" name="Date" required>
+                    </div>
+                    <hr>
+                    <button type="submit" class="btn btn-primary w-100">Registrar Cita</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
